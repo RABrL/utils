@@ -1295,6 +1295,31 @@ describe("NumberInput", () => {
       expect(input.selectionStart).toBe(0); // Cursor should stay at the beginning
     });
 
+    it("allow typing 0 at the end of the number when allowDecimals is false", async () => {
+      const onValueChange = vi.fn();
+      const screen = render(
+        <NumberInput
+          value={123}
+          onValueChange={onValueChange}
+          allowDecimals={false}
+        />,
+      );
+
+      const input = screen
+        .getByTestId("number-input")
+        .element() as HTMLInputElement;
+
+      expect(input).toHaveValue("123");
+
+      // Type 0 at the end of the number
+      await userEvent.click(input);
+      input.setSelectionRange(3, 3);
+      await userEvent.keyboard("0");
+
+      expect(input).toHaveValue("1,230");
+      expect(onValueChange).toHaveBeenCalledWith(1230);
+    });
+
     it("allows typing 0 in valid decimal positions", async () => {
       const onValueChange = vi.fn();
       const screen = render(

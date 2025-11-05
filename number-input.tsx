@@ -259,7 +259,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
       // Handle typing "0" specially
       if (e.key === "0") {
         // Typing 0 at the end -> ignore
-        if (cursorPosition === value.length) {
+        if (cursorPosition === value.length && allowDecimals) {
           e.preventDefault();
           return;
         }
